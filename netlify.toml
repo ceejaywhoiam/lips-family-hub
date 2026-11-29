@@ -1,3 +1,10 @@
 [build]
   command = "bun run build"
   publish = "dist"
+
+# These Supabase values are public by design: the project URL, project ID and the
+# publishable (anon) key are inlined into the browser bundle by Vite. Excluding
+# only these key names keeps secrets scanning active for everything else
+# (e.g. SUPABASE_SERVICE_ROLE_KEY stays scanned).
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,SUPABASE_PROJECT_ID,VITE_SUPABASE_URL,VITE_SUPABASE_PUBLISHABLE_KEY,VITE_SUPABASE_PROJECT_ID"
