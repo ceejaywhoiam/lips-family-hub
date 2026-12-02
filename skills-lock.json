@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "cf-cli": {
+      "commit": "2487fd59c1c1dea517350e38d0a80ec13e03ee30",
+      "computedHash": "2e05ef054a100c652513e6028ed478b16f7db01a4b397544bd20ced39a4591e9",
+      "skillPath": "skills/cf-cli/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github"
+    },
+    "cloudflare": {
+      "commit": "2487fd59c1c1dea517350e38d0a80ec13e03ee30",
+      "computedHash": "12a013acb23dc1b1bb1fee249cf726aa979c44460d2d31509dadb837cbc8b24f",
+      "skillPath": "skills/cloudflare/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github"
+    },
+    "frameworks-on-cloudflare": {
+      "commit": "2487fd59c1c1dea517350e38d0a80ec13e03ee30",
+      "computedHash": "2e327d257090fa5e9202c9cb3ac20eae51fa6f069d3a4b1c56a7e3a5d4dfc5bb",
+      "skillPath": "skills/frameworks-on-cloudflare/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
