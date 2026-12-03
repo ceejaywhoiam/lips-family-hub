@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { PageShell } from "@/components/page-shell";
 import flyer from "@/assets/mico-coin-seller.jpeg.asset.json";
 import { Button } from "@/components/ui/button";
@@ -26,11 +27,13 @@ export const Route = createFileRoute("/mico-coin-selling")({
 });
 
 function MicoCoinSellingPage() {
+  const [flyerUnavailable, setFlyerUnavailable] = useState(false);
+
   return (
     <PageShell
       eyebrow="Official rates"
       title="MICO Coin Selling"
-      intro="LIPS Family's official coin selling service, powered by Marvin the Mascot. Current rates, payment options, and contact info are all on the flyer below."
+      intro="LIPS Family's official coin selling service, powered by Marvin the Mascot. Contact Lola Baby for current rates and payment information."
     >
       <div
         role="note"
@@ -46,13 +49,31 @@ function MicoCoinSellingPage() {
       </div>
 
       <div className="mx-auto max-w-3xl">
-        <img
-          src={flyer.url}
-          alt="LIPS Family Empire coin seller flyer featuring Marvin the Mascot, with diamond rates from $10 (25K) to $500 (1,250,000), third-party recharge availability, payment options (Cash App, PayPal, Apple Pay), phone 4079860331, and $AlluringDesignz — text before sending payment"
-          width={1240}
-          height={1240}
-          className="w-full rounded-2xl border border-border shadow-nav"
-        />
+        {flyerUnavailable ? (
+          <div
+            role="status"
+            className="glass-panel rounded-2xl border border-border p-8 text-center"
+          >
+            <p className="font-display text-lg font-bold text-foreground">
+              The coin selling flyer is currently unavailable.
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Please contact Lola Baby for the latest rates and payment details.
+            </p>
+          </div>
+        ) : (
+          <img
+            src={flyer.url}
+            alt="LIPS Family Empire coin seller flyer featuring Marvin the Mascot, with diamond rates from $10 (25K) to $500 (1,250,000), third-party recharge availability, payment options (Cash App, PayPal, Apple Pay), phone 4079860331, and $AlluringDesignz — text before sending payment"
+            width={1240}
+            height={1240}
+            ref={(image) => {
+              if (image?.complete && image.naturalWidth === 0) setFlyerUnavailable(true);
+            }}
+            onError={() => setFlyerUnavailable(true)}
+            className="w-full rounded-2xl border border-border shadow-nav"
+          />
+        )}
       </div>
 
       <div className="mx-auto mt-10 max-w-2xl rounded-2xl border border-border bg-surface px-5 py-6 text-center">

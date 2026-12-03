@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
-import logo from "@/assets/lips-family-official.jpeg.asset.json";
+import logo from "@/assets/lips-family-logo.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -62,7 +62,7 @@ function Index() {
                 key={platform}
                 className="rounded-md border border-border bg-surface px-3 py-1.5 text-xs text-foreground"
               >
-                {platform} <span className="sr-only">placeholder</span>
+                {platform}
               </li>
             ))}
           </ul>
@@ -73,13 +73,13 @@ function Index() {
             Find your path
           </Link>
         </div>
-        <div className="relative">
+        <div className="relative rounded-3xl border border-primary/20 bg-surface p-2 shadow-nav sm:p-3">
           <div className="absolute inset-6 rounded-full bg-primary/20 blur-3xl" />
           <img
-            src={logo.url}
-            alt="LIPS Family crown logo in white, gold, and teal"
-            width={768}
-            height={768}
+            src={logo}
+            alt="LIPS logo glowing blue"
+            width={1024}
+            height={640}
             className="relative w-full rounded-2xl border border-border object-cover shadow-2xl"
           />
         </div>
@@ -101,7 +101,10 @@ function Index() {
         </p>
         <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {VALUES.map((value) => (
-            <div key={value.word} className="glass-panel flex flex-col gap-3 rounded-2xl p-6">
+            <div
+              key={value.word}
+              className="glass-panel flex flex-col gap-3 rounded-2xl border border-border p-6"
+            >
               <dt className="font-display text-lg font-black uppercase tracking-[0.12em] text-primary">
                 {value.word}
               </dt>

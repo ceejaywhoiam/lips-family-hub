@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/page-shell";
-import logo from "@/assets/lips-family-official.jpeg.asset.json";
+import { useState } from "react";
+import { UserRound } from "lucide-react";
+import logo from "@/assets/lips-family-logo.jpg";
 import lolaBaby from "@/assets/lolababy_streams_profile-photo_20260919014048.jpeg";
 import jodiPlease from "@/assets/09FD396C-D76C-4F98-B0AB-3C54A8481C25.png";
 import leaderKai from "@/assets/leader-kai.jpg";
@@ -12,7 +14,7 @@ export const Route = createFileRoute("/leadership")({
       { title: "Leadership — LIPS Family" },
       {
         name: "description",
-        content: "Meet the placeholder leadership team guiding LIPS Family and its creator agency.",
+        content: "Meet the leadership team guiding LIPS Family and its creator agency.",
       },
       { property: "og:title", content: "Leadership — LIPS Family" },
       { property: "og:description", content: "Meet the team guiding the LIPS creator collective." },
@@ -67,15 +69,8 @@ function LeadershipPage() {
             key={leader.name}
             className="glass-panel overflow-hidden rounded-2xl border border-border flex flex-col md:grid md:grid-cols-[0.85fr_1.15fr]"
           >
-            <div className="relative">
-              <img
-                src={leader.image}
-                alt={`Portrait of ${leader.name}`}
-                width={736}
-                height={912}
-                loading="lazy"
-                className="aspect-[4/3] h-full w-full object-cover md:aspect-auto"
-              />
+            <div className="relative min-h-48">
+              <LeaderPortrait src={leader.image} name={leader.name} />
               {leader.placeholder && (
                 <span className="absolute left-2 top-2 rounded-full border border-border bg-background/80 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.15em] text-muted-foreground backdrop-blur">
                   Placeholder
@@ -84,12 +79,12 @@ function LeadershipPage() {
             </div>
             <div className="flex flex-col justify-between p-5 md:p-7">
               <img
-                src={logo.url}
-                alt="LIPS Family crown logo"
-                width={768}
-                height={768}
+                src={logo}
+                alt="LIPS logo"
+                width={1024}
+                height={640}
                 loading="lazy"
-                className="mb-10 size-20 rounded-md border border-border object-cover"
+                className="mb-10 h-16 w-24 rounded-md border border-border object-cover"
               />
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
@@ -114,5 +109,33 @@ function LeadershipPage() {
         ))}
       </div>
     </PageShell>
+  );
+}
+
+function LeaderPortrait({ src, name }: { src: string; name: string }) {
+  const [unavailable, setUnavailable] = useState(false);
+
+  if (unavailable) {
+    return (
+      <div className="flex aspect-[4/3] h-full w-full flex-col items-center justify-center gap-3 bg-secondary p-6 text-muted-foreground md:aspect-auto">
+        <UserRound aria-hidden="true" className="size-12 text-primary/60" />
+        <span className="text-center text-xs">Photo of {name} unavailable</span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={`Portrait of ${name}`}
+      width={736}
+      height={912}
+      loading="lazy"
+      ref={(image) => {
+        if (image?.complete && image.naturalWidth === 0) setUnavailable(true);
+      }}
+      onError={() => setUnavailable(true)}
+      className="aspect-[4/3] h-full w-full object-cover md:aspect-auto"
+    />
   );
 }
