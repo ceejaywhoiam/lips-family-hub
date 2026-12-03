@@ -9,17 +9,24 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as Char91indexChar93RouteImport } from './routes/[index]'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as ApplicationStatusRouteImport } from './routes/application-status'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as IndexDothtmlRouteImport } from './routes/index[.]html'
 import { Route as LeadershipRouteImport } from './routes/leadership'
 import { Route as MerchRouteImport } from './routes/merch'
 import { Route as MicoCoinSellingRouteImport } from './routes/mico-coin-selling'
 import { Route as RecruitmentRouteImport } from './routes/recruitment'
 import { Route as AuthenticatedInboxRouteImport } from './routes/_authenticated/inbox'
 
+const Char91indexChar93Route = Char91indexChar93RouteImport.update({
+  id: '/index',
+  path: '/index',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -42,6 +49,11 @@ const AuthRoute = AuthRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndexDothtmlRoute = IndexDothtmlRouteImport.update({
+  id: '/index.html',
+  path: '/index.html',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LeadershipRoute = LeadershipRouteImport.update({
@@ -75,6 +87,8 @@ export interface FileRoutesByFullPath {
   '/application-status': typeof ApplicationStatusRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/index': typeof Char91indexChar93Route
+  '/index.html': typeof IndexDothtmlRoute
   '/leadership': typeof LeadershipRoute
   '/merch': typeof MerchRoute
   '/mico-coin-selling': typeof MicoCoinSellingRoute
@@ -86,6 +100,8 @@ export interface FileRoutesByTo {
   '/application-status': typeof ApplicationStatusRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/index': typeof Char91indexChar93Route
+  '/index.html': typeof IndexDothtmlRoute
   '/leadership': typeof LeadershipRoute
   '/merch': typeof MerchRoute
   '/mico-coin-selling': typeof MicoCoinSellingRoute
@@ -99,6 +115,8 @@ export interface FileRoutesById {
   '/application-status': typeof ApplicationStatusRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/index': typeof Char91indexChar93Route
+  '/index.html': typeof IndexDothtmlRoute
   '/leadership': typeof LeadershipRoute
   '/merch': typeof MerchRoute
   '/mico-coin-selling': typeof MicoCoinSellingRoute
@@ -112,6 +130,8 @@ export interface FileRouteTypes {
     | '/application-status'
     | '/auth'
     | '/contact'
+    | '/index'
+    | '/index.html'
     | '/leadership'
     | '/merch'
     | '/mico-coin-selling'
@@ -123,6 +143,8 @@ export interface FileRouteTypes {
     | '/application-status'
     | '/auth'
     | '/contact'
+    | '/index'
+    | '/index.html'
     | '/leadership'
     | '/merch'
     | '/mico-coin-selling'
@@ -135,6 +157,8 @@ export interface FileRouteTypes {
     | '/application-status'
     | '/auth'
     | '/contact'
+    | '/index'
+    | '/index.html'
     | '/leadership'
     | '/merch'
     | '/mico-coin-selling'
@@ -148,6 +172,8 @@ export interface RootRouteChildren {
   ApplicationStatusRoute: typeof ApplicationStatusRoute
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
+  Char91indexChar93Route: typeof Char91indexChar93Route
+  IndexDothtmlRoute: typeof IndexDothtmlRoute
   LeadershipRoute: typeof LeadershipRoute
   MerchRoute: typeof MerchRoute
   MicoCoinSellingRoute: typeof MicoCoinSellingRoute
@@ -156,6 +182,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/index': {
+      id: '/index'
+      path: '/index'
+      fullPath: '/index'
+      preLoaderRoute: typeof Char91indexChar93RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -189,6 +222,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/index.html': {
+      id: '/index.html'
+      path: '/index.html'
+      fullPath: '/index.html'
+      preLoaderRoute: typeof IndexDothtmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/leadership': {
@@ -246,6 +286,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApplicationStatusRoute: ApplicationStatusRoute,
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
+  Char91indexChar93Route: Char91indexChar93Route,
+  IndexDothtmlRoute: IndexDothtmlRoute,
   LeadershipRoute: LeadershipRoute,
   MerchRoute: MerchRoute,
   MicoCoinSellingRoute: MicoCoinSellingRoute,
