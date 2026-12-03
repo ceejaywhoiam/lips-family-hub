@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "tanstack-start-ts",
+  "name": "lipshq",
   "main": "@tanstack/react-start/server-entry",
   "compatibility_date": "2026-11-29",
   "observability": {
