@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { isBrowserSupabaseConfigured } from "@/integrations/supabase/browser-config";
 
 const navItems = [
   { label: "Home", mobileLabel: "Home", to: "/" as const, exact: true },
@@ -15,6 +16,11 @@ export function SiteHeader() {
   const [signedIn, setSignedIn] = useState(false);
 
   useEffect(() => {
+    if (!isBrowserSupabaseConfigured) {
+      console.error("[Supabase] Staff sign-in unavailable: missing public Supabase configuration.");
+      return;
+    }
+
     void supabase.auth.getSession().then(({ data }) => setSignedIn(Boolean(data.session)));
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
       setSignedIn(Boolean(session));
@@ -48,12 +54,21 @@ export function SiteHeader() {
             </Link>
           ))}
         </div>
-        <Link
-          to={signedIn ? "/inbox" : "/auth"}
-          className="flex min-h-11 w-full shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 px-3 py-2 text-xs font-semibold uppercase text-primary transition-colors hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-10 md:w-auto"
-        >
-          {signedIn ? "Inbox" : "Staff"}
-        </Link>
+        {isBrowserSupabaseConfigured ? (
+          <Link
+            to={signedIn ? "/inbox" : "/auth"}
+            className="flex min-h-11 w-full shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 px-3 py-2 text-xs font-semibold uppercase text-primary transition-colors hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-10 md:w-auto"
+          >
+            {signedIn ? "Inbox" : "Staff"}
+          </Link>
+        ) : (
+          <span
+            role="status"
+            className="flex min-h-11 w-full shrink-0 items-center justify-center rounded-lg border border-border px-3 py-2 text-xs font-semibold text-muted-foreground md:min-h-10 md:w-auto"
+          >
+            Staff sign-in unavailable
+          </span>
+        )}
       </nav>
     </header>
   );
