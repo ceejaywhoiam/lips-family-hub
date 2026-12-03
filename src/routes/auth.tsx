@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { isBrowserSupabaseConfigured } from "@/integrations/supabase/browser-config";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/field";
 import { PageShell } from "@/components/page-shell";
@@ -31,6 +32,7 @@ function AuthPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!isBrowserSupabaseConfigured) return;
     void supabase.auth.getSession().then(({ data }) => {
       if (data.session) navigate({ to: "/inbox", replace: true });
     });
@@ -38,6 +40,10 @@ function AuthPage() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!isBrowserSupabaseConfigured) {
+      setError("Staff sign-in is unavailable because Supabase is not configured.");
+      return;
+    }
     setBusy(true);
     setError(null);
 
@@ -85,9 +91,19 @@ function AuthPage() {
           value={password}
           onChange={(event) => setPassword(event.target.value)}
         />
-        <Button type="submit" variant="brand" className="h-12 w-full" disabled={busy}>
+        <Button
+          type="submit"
+          variant="brand"
+          className="h-12 w-full"
+          disabled={busy || !isBrowserSupabaseConfigured}
+        >
           {busy ? "Please wait…" : "Sign in"}
         </Button>
+        {!isBrowserSupabaseConfigured ? (
+          <p role="alert" className="text-sm text-destructive">
+            Staff sign-in is unavailable because Supabase is not configured.
+          </p>
+        ) : null}
         {error ? (
           <p
             role="alert"
