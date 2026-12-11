@@ -1,8 +1,12 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "lipshq",
-  "main": "@tanstack/react-start/server-entry",
+  "main": "./.cloudflare/output/v1/workers/default/bundle/index.js",
   "compatibility_date": "2026-11-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./.cloudflare/output/v1/workers/default/assets"
+  },
   "observability": {
     "enabled": true
   }
