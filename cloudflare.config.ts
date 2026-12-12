@@ -2,7 +2,7 @@ import type { CloudflareConfig } from "cf/config";
 
 export default {
   worker: {
-    name: "tanstack-start-ts",
+    name: "lipshq",
     compatibilityDate: "2026-12-03",
     compatibilityFlags: ["nodejs_compat"],
     observability: { enabled: true },
