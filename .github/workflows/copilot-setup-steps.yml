@@ -10,27 +10,30 @@ on:
       - .github/workflows/copilot-setup-steps.yml
 
 jobs:
+  # Job name must remain exactly 'copilot-setup-steps'
   copilot-setup-steps:
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Setup Node.js (for fallback DNS/proxy stack)
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
 
-      - name: Install project dependencies and Wrangler
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
         run: |
-          npm ci
-          npm install -g wrangler
+          # Ensure uppercase and lowercase proxy vars match if a sandbox proxy is injected
+          export HTTP_PROXY="${HTTP_PROXY:-$http_proxy}"
+          export HTTPS_PROXY="${HTTPS_PROXY:-${https_proxy:-$HTTP_PROXY}}"
 
-      - name: Verify Wrangler authentication
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-        run: wrangler whoami
+          # Try Bun first; fall back to npm's system DNS resolver if Bun's c-ares fails
+          bun install --frozen-lockfile || npm install --no-audit --no-fund --no-package-lock
