@@ -11,16 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as Char91indexChar93RouteImport } from './routes/[index]'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
-import { Route as ApplicationStatusRouteImport } from './routes/application-status'
-import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as IndexDothtmlRouteImport } from './routes/index[.]html'
 import { Route as LeadershipRouteImport } from './routes/leadership'
 import { Route as MerchRouteImport } from './routes/merch'
 import { Route as MicoCoinSellingRouteImport } from './routes/mico-coin-selling'
 import { Route as RecruitmentRouteImport } from './routes/recruitment'
-import { Route as AuthenticatedInboxRouteImport } from './routes/_authenticated/inbox'
 
 const Char91indexChar93Route = Char91indexChar93RouteImport.update({
   id: '/index',
@@ -30,20 +26,6 @@ const Char91indexChar93Route = Char91indexChar93RouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApplicationStatusRoute = ApplicationStatusRouteImport.update({
-  id: '/application-status',
-  path: '/application-status',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -76,16 +58,9 @@ const RecruitmentRoute = RecruitmentRouteImport.update({
   path: '/recruitment',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedInboxRoute = AuthenticatedInboxRouteImport.update({
-  id: '/inbox',
-  path: '/inbox',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/application-status': typeof ApplicationStatusRoute
-  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/index': typeof Char91indexChar93Route
   '/index.html': typeof IndexDothtmlRoute
@@ -93,12 +68,9 @@ export interface FileRoutesByFullPath {
   '/merch': typeof MerchRoute
   '/mico-coin-selling': typeof MicoCoinSellingRoute
   '/recruitment': typeof RecruitmentRoute
-  '/inbox': typeof AuthenticatedInboxRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/application-status': typeof ApplicationStatusRoute
-  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/index': typeof Char91indexChar93Route
   '/index.html': typeof IndexDothtmlRoute
@@ -106,14 +78,10 @@ export interface FileRoutesByTo {
   '/merch': typeof MerchRoute
   '/mico-coin-selling': typeof MicoCoinSellingRoute
   '/recruitment': typeof RecruitmentRoute
-  '/inbox': typeof AuthenticatedInboxRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
-  '/application-status': typeof ApplicationStatusRoute
-  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/index': typeof Char91indexChar93Route
   '/index.html': typeof IndexDothtmlRoute
@@ -121,14 +89,11 @@ export interface FileRoutesById {
   '/merch': typeof MerchRoute
   '/mico-coin-selling': typeof MicoCoinSellingRoute
   '/recruitment': typeof RecruitmentRoute
-  '/_authenticated/inbox': typeof AuthenticatedInboxRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/application-status'
-    | '/auth'
     | '/contact'
     | '/index'
     | '/index.html'
@@ -136,12 +101,9 @@ export interface FileRouteTypes {
     | '/merch'
     | '/mico-coin-selling'
     | '/recruitment'
-    | '/inbox'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/application-status'
-    | '/auth'
     | '/contact'
     | '/index'
     | '/index.html'
@@ -149,13 +111,9 @@ export interface FileRouteTypes {
     | '/merch'
     | '/mico-coin-selling'
     | '/recruitment'
-    | '/inbox'
   id:
     | '__root__'
     | '/'
-    | '/_authenticated'
-    | '/application-status'
-    | '/auth'
     | '/contact'
     | '/index'
     | '/index.html'
@@ -163,14 +121,10 @@ export interface FileRouteTypes {
     | '/merch'
     | '/mico-coin-selling'
     | '/recruitment'
-    | '/_authenticated/inbox'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
-  ApplicationStatusRoute: typeof ApplicationStatusRoute
-  AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
   Char91indexChar93Route: typeof Char91indexChar93Route
   IndexDothtmlRoute: typeof IndexDothtmlRoute
@@ -194,27 +148,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated': {
-      id: '/_authenticated'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/application-status': {
-      id: '/application-status'
-      path: '/application-status'
-      fullPath: '/application-status'
-      preLoaderRoute: typeof ApplicationStatusRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -259,32 +192,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecruitmentRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/inbox': {
-      id: '/_authenticated/inbox'
-      path: '/inbox'
-      fullPath: '/inbox'
-      preLoaderRoute: typeof AuthenticatedInboxRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
   }
 }
 
-interface AuthenticatedRouteRouteChildren {
-  AuthenticatedInboxRoute: typeof AuthenticatedInboxRoute
-}
-
-const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedInboxRoute: AuthenticatedInboxRoute,
-}
-
-const AuthenticatedRouteRouteWithChildren =
-  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
-  ApplicationStatusRoute: ApplicationStatusRoute,
-  AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
   Char91indexChar93Route: Char91indexChar93Route,
   IndexDothtmlRoute: IndexDothtmlRoute,
