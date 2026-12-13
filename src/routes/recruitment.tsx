@@ -1,6 +1,5 @@
-import { useState, type FormEvent } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { supabase } from "@/integrations/supabase/client";
+import { useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Field, TextField } from "@/components/field";
 import { PageShell } from "@/components/page-shell";
@@ -26,41 +25,6 @@ type Path = "agency" | "family";
 
 function RecruitmentPage() {
   const [path, setPath] = useState<Path>("agency");
-  const [submitted, setSubmitted] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    if (!form.reportValidity()) return;
-    const values = new FormData(form);
-    const text = (key: string) => {
-      const value = values.get(key);
-      return typeof value === "string" && value.trim() ? value.trim() : null;
-    };
-
-    setBusy(true);
-    setError(null);
-    const { error: insertError } = await supabase.from("applications").insert({
-      path,
-      streaming_name: text("streamingName") ?? "",
-      email: text("email") ?? "",
-      platforms: path === "family" ? text("platforms") : text("platform"),
-      experience: text("experience"),
-      content: text("content"),
-      contribution: text("contribution"),
-    });
-    setBusy(false);
-
-    if (insertError) {
-      setError("Your application could not be sent. Please check your connection and try again.");
-      return;
-    }
-
-    setSubmitted(true);
-    form.reset();
-  }
 
   return (
     <PageShell
@@ -78,8 +42,6 @@ function RecruitmentPage() {
               className="h-auto min-h-16 px-3 py-4 text-center text-xs leading-tight whitespace-normal md:text-sm"
               onClick={() => {
                 setPath(option);
-                setSubmitted(false);
-                setError(null);
               }}
               aria-pressed={path === option}
             >
@@ -89,7 +51,7 @@ function RecruitmentPage() {
         </div>
 
         <form
-          onSubmit={submit}
+          onSubmit={(event) => event.preventDefault()}
           className="glass-panel space-y-5 rounded-2xl border border-border p-5 md:p-8"
         >
           <div>
@@ -164,33 +126,9 @@ function RecruitmentPage() {
             maxLength={254}
             autoComplete="email"
           />
-          <Button type="submit" variant="brand" className="h-12 w-full" disabled={busy}>
-            {busy ? "Sending…" : "Submit application"}
+          <Button type="submit" variant="brand" className="h-12 w-full" disabled>
+            Application submissions unavailable
           </Button>
-          {error ? (
-            <p
-              role="alert"
-              className="rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-center text-sm text-foreground"
-            >
-              {error}
-            </p>
-          ) : null}
-          {submitted ? (
-            <div
-              role="status"
-              className="rounded-lg border border-primary/30 bg-primary/10 p-4 text-center text-sm font-medium text-foreground"
-            >
-              <p>A response will be given within 7 days. Thank you for your application.</p>
-              <p className="mt-2">
-                <Link
-                  to="/application-status"
-                  className="font-semibold text-primary underline-offset-4 hover:underline"
-                >
-                  Check your application status
-                </Link>
-              </p>
-            </div>
-          ) : null}
         </form>
       </div>
     </PageShell>
